@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Data Analyst</title>
+    <link rel="stylesheet" href="/student_style.css">
+    <style>
+        .chat-container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 15px;
+            background: #673ab7;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f5f5f5;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            background: #e1bee7;
+            align-self: flex-end;
+            margin-left: auto;
+            color: #4a148c;
+        }
+
+        .bot-message {
+            background: #fff;
+            align-self: flex-start;
+            border: 1px solid #ddd;
+        }
+
+        .sql-preview {
+            font-family: monospace;
+            font-size: 0.85em;
+            color: #666;
+            background: #eee;
+            padding: 5px;
+            border-radius: 5px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .input-area {
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #ddd;
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .input-area button {
+            padding: 10px 20px;
+            background: #673ab7;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .input-area button:disabled {
+            background: #ccc;
+        }
+
+        .loading-dots:after {
+            content: ' .';
+            animation: dots 1s steps(5, end) infinite;
+        }
+
+        @keyframes dots {
+
+            0%,
+            20% {
+                content: ' .';
+            }
+
+            40% {
+                content: ' ..';
+            }
+
+            60% {
+                content: ' ...';
+            }
+
+            80%,
+            100% {
+                content: '';
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <span>🤖 AI Data Analyst</span>
+            <a href="/admin_dashboard" style="color:white; text-decoration:none; font-size: 0.8em;">Back to
+                Dashboard</a>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">Hello! I am your AI Data Analyst. Ask me anything about the student
+                database (e.g., "How many students in CSE?", "Show me students with CGPA > 9").</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="promptInput" placeholder="Ask a question..." onkeypress="checkEnter(event)">
+            <button onclick="sendMessage()" id="sendBtn">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const promptInput = document.getElementById('promptInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        function checkEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        async function sendMessage() {
+            const text = promptInput.value.trim();
+            if (!text) return;
+
+            // User Message
+            appendMessage(text, 'user-message');
+            promptInput.value = '';
+            sendBtn.disabled = true;
+
+            // Loading
+            const loadingId = appendMessage('Thinking', 'bot-message loading-dots');
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: text })
+                });
+                const data = await response.json();
+
+                removeMessage(loadingId);
+
+                if (data.error) {
+                    appendMessage('Error: ' + data.error, 'bot-message');
+                } else {
+                    const msgDiv = appendMessage(data.answer, 'bot-message', true); // Render HTML
+                    if (data.sql) {
+                        const sqlDiv = document.createElement('div');
+                        sqlDiv.className = 'sql-preview';
+                        sqlDiv.innerText = 'SQL: ' + data.sql;
+                        sqlDiv.style.display = 'block';
+                        msgDiv.appendChild(sqlDiv);
+                    }
+                }
+            } catch (err) {
+                removeMessage(loadingId);
+                appendMessage('Network Error', 'bot-message');
+            }
+
+            sendBtn.disabled = false;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function appendMessage(text, className, isHtml = false) {
+            const div = document.createElement('div');
+            div.className = 'message ' + className;
+            if (isHtml) {
+                div.innerHTML = text; // Render HTML for bot responses
+            } else {
+                div.innerText = text; // Safe text for user input
+            }
+            div.id = 'msg-' + Date.now();
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return div; // Return element to append children if needed
+        }
+
+        function removeMessage(div) {
+            if (div) div.remove();
+        }
+    </script>
+</body>
+
+</html>

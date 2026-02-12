@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Search</title>
+    <link rel="stylesheet" href="student_style.css">
+    <style>
+        .search-container {
+            max-width: 500px;
+            margin: 40px auto 0 auto;
+            background: #b2e5c7;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(33, 140, 74, 0.08);
+            padding: 32px 32px 24px 32px;
+        }
+
+        .search-title {
+            color: #218c4a;
+            font-size: 1.5em;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .search-form label {
+            color: #145f33;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .search-form input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #7fd6a7;
+            border-radius: 5px;
+            margin-bottom: 16px;
+            font-size: 1em;
+        }
+
+        .search-form button {
+            width: 100%;
+            padding: 10px;
+            background: #218c4a;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-form button:hover {
+            background: #145f33;
+        }
+
+        .result-container {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="search-container">
+        <div class="search-title">Search Student by Roll Number</div>
+        <form class="search-form" action="/search_student" method="POST" target="_self">
+            <label for="search_roll">Roll Number:</label>
+            <input type="text" id="search_roll" name="search_roll" placeholder="Enter Roll No." required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</body>
+
+</html>

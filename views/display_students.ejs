@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>All Student Details</title>
+    <link rel="stylesheet" href="/student_style.css">
+</head>
+
+<body>
+    <fieldset>
+        <legend>All Student Details</legend>
+        <h2>All Student Details</h2>
+        <table border="1" cellpadding="8" cellspacing="0">
+            <tr>
+                <th>Roll Number</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Mobile</th>
+                <th>Date of Birth</th>
+                <th>Gender</th>
+                <th>Branch</th>
+                <th>Semester</th>
+                <th>CGPA</th>
+            </tr>
+            <% students.forEach(function(student) { %>
+                <tr>
+                    <td>
+                        <%= student.roll %>
+                    </td>
+                    <td>
+                        <%= student.name %>
+                    </td>
+                    <td>
+                        <%= student.address %>
+                    </td>
+                    <td>
+                        <%= student.mobile %>
+                    </td>
+                    <td>
+                        <%= new Date(student.dob).toLocaleDateString() %>
+                    </td>
+                    <td>
+                        <%= student.gender %>
+                    </td>
+                    <td>
+                        <%= student.branch %>
+                    </td>
+                    <td>
+                        <%= student.semester %>
+                    </td>
+                    <td>
+                        <%= student.cgpa %>
+                    </td>
+                </tr>
+                <% }); %>
+        </table>
+        <br>
+        <a href="/admin_dashboard">Back to Dashboard</a>
+    </fieldset>
+</body>
+
+</html>

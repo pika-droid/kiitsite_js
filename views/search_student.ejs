@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Search Results</title>
+    <link rel="stylesheet" href="/student_style.css">
+    <style>
+        .search-result-container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 24px;
+            background: #b2e5c7;
+            border: 1.5px solid #7fd6a7;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(33, 140, 74, 0.08);
+        }
+
+        .result-title {
+            color: #218c4a;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #7fd6a7;
+            color: #145f33;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: bold;
+        }
+
+        .result-value {
+            text-align: right;
+        }
+
+        .error-message {
+            color: #d32f2f;
+            background: #ffebee;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin: 20px auto;
+        }
+
+        .search-again {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #218c4a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            width: 100%;
+            box-sizing: border-box;
+            border: none;
+            cursor: pointer;
+        }
+
+        .search-again:hover {
+            background: #145f33;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="search-result-container">
+        <div class="result-title">Student Search Results</div>
+
+        <% if (error) { %>
+            <div class='error-message'>
+                <%= error %>
+            </div>
+            <% } %>
+
+                <% if (student) { %>
+                    <div class="result-item">
+                        <span class="result-label">Roll Number:</span>
+                        <span class="result-value">
+                            <%= student.roll %>
+                        </span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Name:</span>
+                        <span class="result-value">
+                            <%= student.name %>
+                        </span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Address:</span>
+                        <span class="result-value">
+                            <%= student.address %>
+                        </span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Mobile Number:</span>
+                        <span class="result-value">
+                            <%= student.mobile %>
+                        </span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Date of Birth:</span>
+                        <span class="result-value">
+                            <%= new Date(student.dob).toLocaleDateString() %>
+                        </span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Gender:</span>
+                        <span class="result-value">
+                            <%= student.gender %>
+                        </span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Branch:</span>
+                        <span class="result-value">
+                            <%= student.branch %>
+                        </span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Semester:</span>
+                        <span class="result-value">
+                            <%= student.semester %>
+                        </span>
+                    </div>
+                    <div class="result-item" style="border-bottom: none;">
+                        <span class="result-label">CGPA:</span>
+                        <span class="result-value">
+                            <%= student.cgpa %>
+                        </span>
+                    </div>
+                    <% } %>
+
+                        <button class="search-again" onclick="location.href='/search_student_page.html';">Back to
+                            Search</button>
+    </div>
+</body>
+
+</html>

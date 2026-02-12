@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="student_style.css">
+</head>
+
+<body>
+    <h2>Admin Login</h2>
+    <form action="/admin_login" method="POST">
+        <label for="admin_username">Username:</label>
+        <input type="text" id="admin_username" name="admin_username" required placeholder="Enter your username">
+
+        <label for="admin_password">Password:</label>
+        <input type="password" id="admin_password" name="admin_password" required placeholder="Enter your password">
+
+        <button type="submit">Login</button>
+        <button type="reset" style="margin-left: 10px;">Reset</button>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+body {
+    font-family: 'Georgia', serif;
+    background: #eaf7ee;
+    margin: 0;
+}
+
+h2 {
+    color: #218c4a;
+    text-align: center;
+    margin-top: 30px;
+}
+
+form {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 24px;
+    background: #b2e5c7;
+    border: 1.5px solid #7fd6a7;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(33, 140, 74, 0.08);
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    color: #145f33;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #7fd6a7;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.gender-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.gender-group label {
+    display: inline;
+    margin-top: 0;
+    font-weight: normal;
+}
+
+button[type="submit"], button[type="reset"] {
+    margin-top: 20px;
+    padding: 10px 22px;
+    background: #218c4a;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button[type="reset"] {
+    background: #9fd8b6;
+    color: #06361a;
+    margin-left: 10px;
+}
+
+button[type="submit"]:hover {
+    background: #145f33;
+}
+
+button[type="reset"]:hover {
+    background: #b2e5c7;
+}

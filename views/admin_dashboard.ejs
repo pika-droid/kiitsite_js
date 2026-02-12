@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/student_style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #f8fff9;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(33,140,74,0.10);
+            padding: 32px;
+            text-align: center;
+        }
+        .dashboard-title {
+            color: #218c4a;
+            font-size: 2em;
+            margin-bottom: 18px;
+        }
+        .dashboard-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 30px 0 20px 0;
+        }
+        .dashboard-actions a {
+            display: block;
+            background: linear-gradient(90deg, #218c4a 60%, #7fd6a7 100%);
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            padding: 14px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(33,140,74,0.08);
+            transition: background 0.2s, color 0.2s, transform 0.1s;
+        }
+        .dashboard-actions a:hover {
+            background: linear-gradient(90deg, #145f33 60%, #9fd8b6 100%);
+            color: #fff;
+            transform: translateY(-2px) scale(1.03);
+        }
+        .logout-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #218c4a;
+            background: #eaf7ee;
+            border: 1px solid #7fd6a7;
+            border-radius: 6px;
+            padding: 8px 22px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s, color 0.2s;
+        }
+        .logout-link:hover {
+            background: #b2e5c7;
+            color: #145f33;
+        }
+        .stats-container {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .chart-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-container">
+    <div class="dashboard-title">Admin Dashboard</div>
+    
+    <div class="dashboard-actions">
+        <a href="/add_student">Add New Student</a>
+        <a href="/delete_student">Delete Student</a>
+        <a href="/modify_student">Modify Student Details</a>
+        <a href="/display_students">Display All Students</a>
+        <a href="/ai_chat" style="background: linear-gradient(90deg, #673ab7 60%, #9575cd 100%); grid-column: span 2;">🤖 AI Data Analyst</a>
+    </div>
+
+    <div class="stats-container">
+        <div class="chart-box">
+            <canvas id="branchChart"></canvas>
+        </div>
+        <div class="chart-box">
+             <canvas id="genderChart"></canvas>
+        </div>
+        <div class="chart-box" style="grid-column: span 2;">
+            <canvas id="cgpaChart"></canvas>
+        </div>
+    </div>
+
+    <a class="logout-link" href="/logout">Logout</a>
+</div>
+
+<script>
+    fetch('/api/stats')
+        .then(response => response.json())
+        .then(data => {
+            // Branch Chart
+            const branchCtx = document.getElementById('branchChart').getContext('2d');
+            new Chart(branchCtx, {
+                type: 'pie',
+                data: {
+                    labels: data.branches.map(b => b.branch),
+                    datasets: [{
+                        data: data.branches.map(b => b.count),
+                        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40']
+                    }]
+                },
+                options: { plugins: { title: { display: true, text: 'Students per Branch' } } }
+            });
+
+            // Gender Chart
+            const genderCtx = document.getElementById('genderChart').getContext('2d');
+            new Chart(genderCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.genders.map(g => g.gender),
+                    datasets: [{
+                        data: data.genders.map(g => g.count),
+                        backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56']
+                    }]
+                },
+                options: { plugins: { title: { display: true, text: 'Gender Ratio' } } }
+            });
+
+            // Semester CGPA Chart
+            const cgpaCtx = document.getElementById('cgpaChart').getContext('2d');
+            new Chart(cgpaCtx, {
+                type: 'bar',
+                data: {
+                    labels: data.semesters.map(s => 'Sem ' + s.semester),
+                    datasets: [{
+                        label: 'Average CGPA',
+                        data: data.semesters.map(s => s.avg_cgpa),
+                        backgroundColor: '#4BC0C0'
+                    }]
+                },
+                options: {
+                    scales: { y: { beginAtZero: false, min: 4, max: 10 } },
+                    plugins: { title: { display: true, text: 'Average CGPA by Semester' } }
+                }
+            });
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<html>
+
+<head>
+    <title>Add Student</title>
+    <link rel="stylesheet" href="/student_style.css">
+</head>
+
+<body>
+    <fieldset>
+        <legend>Add Student</legend>
+        <% if (error) { %>
+            <p style='color:red;'>
+                <%= error %>
+            </p>
+            <% } %>
+                <% if (message) { %>
+                    <p style='color:green;'>
+                        <%= message %>
+                    </p>
+                    <% } %>
+
+                        <form action="/add_student" method="POST">
+                            <!-- Re-using existing form structure but ensuring simple Inputs -->
+                            <!-- Assuming user knows the fields as in original PHP usage -->
+                            <!-- But I need to include the form fields! The original file had them? Wait. -->
+                            <!-- Step 9 output: `add_student.php` reads POST fields but doesn't SHOW the form? -->
+                            <!-- Line 38 of add_student.php: echo "<a href='student_details.html'>Back to Form</a>"; -->
+                            <!-- Ah! `add_student.php` was ONLY the processor. It didn't have the form. -->
+                            <!-- `student_details.html` contained the form. -->
+                            <!-- However, my server.js renders `add_student` on GET. -->
+                            <!-- So `student_details.html` should probably be `views/add_student.ejs`? -->
+                            <!-- No, `student_details.html` is the input form. `add_student.php` processed it and showed result. -->
+                            <!-- If I want to match original behavior: -->
+                            <!-- GET /add_student (server.js) renders `add_student.ejs` (which is just the result page?) -->
+                            <!-- No, users click link to `student_details.html`. Submit form to `/add_student`. -->
+                            <!-- Server processes POST /add_student. If success/fail, renders `add_student.ejs` with message. -->
+                            <!-- So `add_student.ejs` should just display the message and a "Back" link. -->
+
+                            <!-- But wait, I can improve this by rendering the form on the SAME page (Post/Redirect/Get or just re-render). -->
+                            <!-- The user said "do not make any modifications". Original behavior: Separate form file. -->
+                            <!-- So `student_details.html` (form) submits to `add_student.php` (processing). -->
+                            <!-- `add_student.php` showed Success/Error message and "Back to Form" link. -->
+                            <!-- So `views/add_student.ejs` should just be that status page. -->
+
+                            <a href="/student_details.html">Back to Form</a>
+                        </form>
+    </fieldset>
+</body>
+
+</html>

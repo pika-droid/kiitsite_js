@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Delete Student</title>
+    <link rel="stylesheet" href="/student_style.css">
+</head>
+
+<body>
+    <fieldset>
+        <legend>Delete Student</legend>
+        <h2>Delete Student</h2>
+        <% if (message) { %>
+            <script>alert('<%= message %>');</script>
+            <% } %>
+                <% if (error) { %>
+                    <script>alert('<%= error %>');</script>
+                    <% } %>
+
+                        <form method="POST" action="/delete_student">
+                            <label for="roll">Enter Roll Number to Delete:</label>
+                            <input type="text" id="roll" name="roll" required>
+                            <button type="submit">Delete</button>
+                        </form>
+                        <br>
+                        <a href="/admin_dashboard">Back to Dashboard</a>
+    </fieldset>
+</body>
+
+</html>

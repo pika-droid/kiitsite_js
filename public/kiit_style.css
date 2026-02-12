@@ -1,0 +1,112 @@
+/* Nav search box styles */
+.nav-search-box {
+    padding: 14px 16px 18px 16px;
+    background: #b2e5c7;
+    border-radius: 8px;
+    margin: 24px 12px 0 12px;
+    border: 1px solid #7fd6a7;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+}
+.nav-search-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 1em;
+    color: #145f33;
+    font-weight: bold;
+}
+.nav-search-input {
+    width: 100%;
+    padding: 7px;
+    margin-bottom: 8px;
+    border: 1px solid #7fd6a7;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 1em;
+}
+.nav-search-btn {
+    width: 100%;
+    padding: 8px;
+    background: #218c4a;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background 0.2s;
+}
+.nav-search-btn:hover {
+    background: #145f33;
+}
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+}
+.header-body {
+    background: #b2e5c7;
+    padding: 20px 0 10px 0;
+    text-align: center;
+    border-bottom: 2px solid #7fd6a7;
+}
+.header-img {
+    max-width: 320px;
+    height: auto;
+}
+.header-title {
+    margin: 10px 0 0 0;
+    font-size: 2.5em;
+    color: #218c4a;
+    letter-spacing: 2px;
+}
+.nav-body {
+    background: #d2f5e3;
+    padding: 20px 0;
+}
+.nav-title {
+    text-align: center;
+    color: #218c4a;
+    margin-bottom: 18px;
+    font-size: 1.3em;
+}
+.nav-list {
+    list-style: none;
+    padding: 0;
+}
+.nav-list li {
+    margin: 10px 0;
+}
+.nav-link {
+    color: #218c4a;
+    text-decoration: none;
+    font-size: 1.08em;
+    padding: 8px 18px;
+    display: block;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+.nav-link:hover {
+    background: #b2e5c7;
+}
+
+.nav-link.active {
+    background: #218c4a;
+    color: #fff;
+}
+
+/* About pane styling */
+.about-body {
+    background: #eaf7ee;
+    padding: 16px 8px;
+    color: #145f33;
+    box-sizing: border-box;
+}
+
+.about-body a.nav-link {
+    display: inline-block;
+    margin-top: 8px;
+    background: #9fd8b6;
+    color: #06361a;
+}
